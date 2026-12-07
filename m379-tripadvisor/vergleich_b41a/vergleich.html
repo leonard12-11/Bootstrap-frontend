@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>B.41.A Vergleich</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 13mm 15mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.9pt; line-height: 1.32; color: #111; }
+h1 { font-size: 15pt; margin: 0 0 1mm; }
+.sub { color: #555; font-size: 8.6pt; margin-bottom: 3mm; }
+h2 { font-size: 11pt; margin: 4mm 0 1.5mm; color: #1d4f91; }
+table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 1mm 0 2mm; }
+th, td { border-bottom: 1px solid #ddd; padding: 1.1mm 1.6mm; text-align: left; vertical-align: top; }
+th { background: #f1f1ef; }
+td.n { text-align: right; white-space: nowrap; }
+.ok { color: #13795b; font-weight: bold; } .mid { color: #b06000; font-weight: bold; }
+img { width: 80%; display:block; margin:0 auto; }
+p { margin: 1mm 0 1.6mm; }
+ul { margin: 1mm 0 2mm; padding-left: 5mm; } li { margin-bottom: 0.8mm; }
+.cap { font-size: 7.8pt; color: #555; margin-top: -1mm; }
+.page2 { page-break-before: always; }
+</style></head><body>
+
+<h1>B.41.A: Tripadvisor-Auswertung validieren</h1>
+<div class="sub">Modul 379 · Leonard Dina · Vergleich mit Dario Siegrist · Dezember 2026</div>
+
+<h2>1. Mit wem habe ich verglichen?</h2>
+<p>Ich habe meine Auswertung mit der von <b>Dario Siegrist</b> verglichen. Wir haben beide alleine gearbeitet und danach unsere Notebooks, Ergebnistabellen und Management Summaries ausgetauscht. Wir hatten beide dieselbe Ausgangslage: die ersten 5'000 Bewertungen aus dem Tripadvisor-Datensatz, das KI-Werkzeug Jev, Schwelle 0.5 für «ja» und «unzufrieden» = 1–2 Sterne (492 Bewertungen). Die Unterschiede liegen im Codebuch und in der Überprüfung:</p>
+<table>
+<tr><th></th><th>Ich</th><th>Dario</th></tr>
+<tr><td>Themen</td><td>16 Themen + «Beschwerde» (17 Fragen)</td><td>13 Themen + «Beschwerde» (14 Fragen), Codebuch mit Abgrenzungsregeln</td></tr>
+<tr><td>Referenz zum Prüfen</td><td>100 Bewertungen, KI-gestützt codiert, noch nicht von Hand geprüft</td><td>200 Bewertungen, KI-gestützt, 30 selbst geprüft; 49 zum Entwickeln, 151 nur für den Schlusstest</td></tr>
+<tr><td>«Sterne-Abzug» (E2)</td><td>Regression mit den 5 Teilnoten <i>und</i> den Themen</td><td>Regression nur mit den Themen (ohne Teilnoten)</td></tr>
+</table>
+
+<h2>2. Kommen wir auf die gleichen Zahlen?</h2>
+<p>Damit man vergleichen kann, habe ich meine 16 Themen in Darios 13 Kategorien zusammengefasst (z.B. Klimaanlage + Bad/Wasser = Haustechnik, Lärm + Bett = Schlaf/Lärm).</p>
+<img src="vergleich_e1.png">
+<p class="cap">Grafik: Wie viele unzufriedene Gäste kritisieren welches Thema? Blau = meine Auswertung, Orange = Dario. Abweichungen ab 4 Prozentpunkten sind fett markiert.</p>
+
+<table>
+<tr><th>Kennzahl</th><th class="n">Ich</th><th class="n">Dario</th><th>Gleich?</th></tr>
+<tr><td>E1: Top-3-Themen der Unzufriedenen</td><td>Personal, Zimmer, Sauberkeit</td><td>Zimmer, Personal, Sauberkeit</td><td class="ok">ja</td></tr>
+<tr><td>E1: Bewertungen mit Beschwerde (alle 5'000)</td><td class="n">63 %</td><td class="n">59 %</td><td class="mid">ähnlich</td></tr>
+<tr><td>E2: R² Gesamtnote aus 5 Teilnoten → mit Themen</td><td class="n">0.78 → 0.80</td><td class="n">0.78 → 0.80</td><td class="ok">ja</td></tr>
+<tr><td>E2: grösste Lücke ohne Teilnote</td><td>Personal (−0.38 Sterne)</td><td>Personal (−0.81 Sterne)</td><td class="mid">gleiches Thema, anderer Wert</td></tr>
+<tr><td>E3: Jev erkennt Beschwerde (F1)</td><td class="n">1.00</td><td class="n">0.98</td><td class="ok">ja</td></tr>
+<tr><td>E3: Jev ordnet Themen zu (Makro-F1)</td><td class="n">0.88</td><td class="n">0.85</td><td class="ok">ja</td></tr>
+<tr><td>E3: schwächstes Thema</td><td>Lage (F1 0.75)</td><td>Lage (F1 0.64)</td><td class="ok">ja</td></tr>
+<tr><td>E3: Stichwortsuche als Vergleich (F1 Beschwerde)</td><td class="n">0.94</td><td class="n">0.86</td><td class="mid">beide schlechter als Jev</td></tr>
+</table>
+
+<div class="page2"></div>
+<h2>3. Empfehlen wir die gleichen Entscheide?</h2>
+<table>
+<tr><th>Entscheid</th><th>Meine Empfehlung</th><th>Darios Empfehlung</th><th>Übereinstimmung</th></tr>
+<tr><td><b>E1</b> CHF 500'000</td><td>Coaching für Service und Umgang mit Beschwerden, Rest für Reinigung. Zustand der Zimmer separat als Investition prüfen.</td><td>Coaching für Personal und Beschwerden sowie Reinigungsstandards, zuerst in Pilothotels mit Vorher-Nachher-Messung. Bauliche Mängel separat angehen.</td><td class="ok">gleich</td></tr>
+<tr><td><b>E2</b> Teilnoten</td><td>Neue Teilnote «Personal &amp; Service». Sonst nichts ergänzen.</td><td>Neue Teilnote «Service / Personal». Zweiter Kandidat: Haustechnik.</td><td class="ok">gleich</td> </tr>
+<tr><td><b>E3</b> Automatisierung</td><td>Ja, als Pilot. Nach Thema und Sternen weiterleiten, unsichere Fälle an einen Menschen, dafür braucht es eine Hotel-Kennung in den Daten.</td><td>Ja. Unsichere Themenzuordnungen prüft eine Person. Vorher eine echte Hotel-Kennung sicherstellen.</td><td class="ok">gleich</td></tr>
+</table>
+<p>Bei allen drei Entscheiden kommen wir zur <b>gleichen Hauptempfehlung</b>. Unterschiede gibt es nur in den Details. Dario schlägt Haustechnik als zweite neue Teilnote vor, weil er sie als eigenes Thema ohne Teilnote zählt (45 % der Unzufriedenen). Bei mir ist Haustechnik auf «Zimmer» und «Bad» verteilt und fällt deshalb unter bestehende Teilnoten. Ich würde nicht jede Beschwerde weiterleiten, weil auch rund ein Drittel der 5-Sterne-Bewertungen eine kleine Kritik enthält. Dario will die KI vor allem für die Erkennung einsetzen und Pilothotels für das Coaching nutzen.</p>
+
+<h2>4. Wie lassen sich die Unterschiede erklären?</h2>
+<ul>
+<li><b>Anderes Codebuch, andere Grenzen.</b> Die grösste Abweichung ist <b>Lage</b> (12 % vs. 18 %). Dario zählt auch eine laute oder schmuddelige Umgebung zur Lage, bei mir landet das eher bei Lärm. Ausserdem ist Lage bei uns beiden das Thema, das Jev am schlechtesten erkennt. Bei <b>Schlaf/Lärm</b> (37 % vs. 43 %) zählt Dario eine laute Klimaanlage zum Lärm, ich zur Klimaanlage.</li>
+<li><b>Aufgehobene Kritik.</b> Dario zählt Kritik nicht, die der Gast gleich wieder zurücknimmt («pricey, but worth it»). Ich zähle sie mit. Darum habe ich mehr Bewertungen mit Beschwerde (63 % vs. 59 %).</li>
+<li><b>Check-in und Abrechnung.</b> Bei mir sind Reservation und falsche Rechnung ein einziges Thema (29 %), Dario trennt sie (26 % + 12 %).</li>
+<li><b>Anderes Rechenmodell bei E2.</b> Dario rechnet den Sterne-Abzug ohne die Teilnoten. Dann steckt in «Sauberkeit» auch, was die Teilnote Sauberkeit schon misst (−0.91). Ich rechne mit den Teilnoten und messe nur, was zusätzlich dazukommt (Sauberkeit ≈ 0, Personal −0.38). Wir beantworten damit leicht verschiedene Fragen, aber beide Modelle zeigen: <b>Personal ist die grösste Lücke.</b></li>
+<li><b>Andere Überprüfung.</b> Dario hat ein getrenntes Test-Set und 30 Labels selbst geprüft, das ist strenger. Meine 100 Referenzlabels sind KI-gestützt und noch nicht von Hand geprüft. Meine etwas besseren F1-Werte (1.00 und 0.88) sind deshalb wahrscheinlich etwas zu optimistisch. Die Stichwortsuche war bei mir besser, weil wir verschiedene Stichwortlisten gebaut haben.</li>
+<li><b>Zufall.</b> Bei 492 unzufriedenen Bewertungen sind Schwankungen von ±4 Prozentpunkten normal (Konfidenzintervalle). Abweichungen unter 4 Pp. sind deshalb kein echter Unterschied.</li>
+</ul>
+
+<h2>Fazit</h2>
+<p>Obwohl wir unabhängig gearbeitet und verschiedene Codebücher verwendet haben, kommen wir auf <b>fast die gleichen Zahlen</b> (die meisten Themen liegen höchstens 3 Prozentpunkte auseinander) und auf <b>die gleichen Empfehlungen</b>. Das spricht dafür, dass die Ergebnisse robust sind und nicht nur an einer Methode hängen. Von Dario übernehme ich für das nächste Mal zwei Dinge: klare Abgrenzungsregeln im Codebuch und ein getrenntes Test-Set für die Überprüfung. Als Nächstes prüfe ich meine 100 Referenzlabels noch selbst von Hand.</p>
+</body></html>
